@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Printer } from "lucide-react";
 import {
   getOrderDetail,
   getOrderItems,
@@ -201,8 +201,19 @@ export default async function OrderDetailPage({
                           </div>
                         )}
                       </div>
-                      <div className="text-xs text-neutral-500">
-                        {s.shipped_at ? new Date(s.shipped_at).toLocaleString("id-ID") : "—"}
+                      <div className="text-right">
+                        <div className="text-xs text-neutral-500">
+                          {s.shipped_at ? new Date(s.shipped_at).toLocaleString("id-ID") : "—"}
+                        </div>
+                        {s.courier_name === "JNE" && s.tracking_number && (
+                          <Link
+                            href={`/admin/orders/${id}/label`}
+                            target="_blank"
+                            className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:underline"
+                          >
+                            <Printer className="h-3.5 w-3.5" /> Cetak Resi
+                          </Link>
+                        )}
                       </div>
                     </div>
                     {s.id === latestShipment?.id && s.courier_name === "JNE" && s.tracking_number && (
